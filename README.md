@@ -3,9 +3,9 @@
 ![Demo Aplikasi GoalFin](./assets/images/demo.jpeg)
 
 ```
-**Nama:** [Nama Anda]
-**NIM:** [NIM Anda]
-**Dosen Pengampu:** [Nama Dosen]
+**Nama:** I Kadek Mario Prayoga
+**Mata Kuliah:** Pemrograman Mobile
+**Dosen Pengampu:** Ida Bagus Kresna Sudiatmika, S.Kom.,M.T.
 
 **Demo Aplikasi:** https://abr.ge/3b57dd
 ```
@@ -246,4 +246,8 @@ created_at      TIMESTAMP
 
 ## License
 
-## [Tentukan license yang sesuai]
+## ## License
+
+Copyright (c) 2025 Kamapra
+
+Kode ini bebas digunakan, disalin, dimodifikasi, dan digabungkan untuk keperluan apa pun, selama mencantumkan atribusi penulis asli.
