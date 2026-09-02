@@ -14,13 +14,23 @@
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#84C9FA",
-        "foregroundImage": "./assets/logo/logo-light.png",
-        "backgroundImage": "./assets/logo/logo-light.png",
-        "monochromeImage": "./assets/logo/logo-light.png"
+        "foregroundImage": "./assets/logo/logo-light.png"
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.kamapra.goalfin"
+      "package": "com.kamapra.goalfin",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "goalfin"
+            }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
     },
     "web": {
       "output": "static",
@@ -31,7 +41,7 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/logo/logo-dark.png",
+          "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
           "backgroundColor": "#ffffff",
@@ -49,6 +59,8 @@
       "reactCompiler": false
     },
     "extra": {
+      "supabaseUrl": "https://lhertqxzfmhkvlrffuml.supabase.co",
+      "supabaseAnonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxoZXJ0cXh6Zm1oa3ZscmZmdW1sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjYzMTE2NjgsImV4cCI6MjA4MTg4NzY2OH0.C0l0v9wC3WIo7P3qFv0bR-izK0WGwD2fsC6nLb1k2AU",
       "router": {},
       "eas": {
         "projectId": "d068fb22-93fc-4161-8d1d-cc06d846e626"

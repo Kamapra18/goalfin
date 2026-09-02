@@ -2,6 +2,7 @@ import { AuthProvider, useAuth } from "@/hooks/useAuth";
 import { ThemeProvider, useAppTheme } from "@/theme/themeContext";
 import { Ionicons } from "@expo/vector-icons";
 import Airbridge from "airbridge-react-native-sdk";
+import * as Linking from "expo-linking";
 import { Stack, useRouter, useSegments } from "expo-router";
 import { useEffect } from "react";
 import { StatusBar, TouchableOpacity, View } from "react-native";
@@ -11,6 +12,34 @@ function RootLayoutNav() {
   const { theme, colors, toggleTheme } = useAppTheme();
   const segments = useSegments();
   const router = useRouter();
+
+  useEffect(() => {
+    const handleDeepLink = (event: { url: string }) => {
+      let data = Linking.parse(event.url);
+      console.log("Deep link received:", data);
+
+      if (data.path) {
+        // Expo Router uses the path for internal navigation
+        router.push(`/${data.path}` as any);
+      }
+    };
+
+    const subscription = Linking.addEventListener("url", handleDeepLink);
+
+    // Also check for initial URL if app was closed
+    Linking.getInitialURL().then((url) => {
+      if (url) {
+        let data = Linking.parse(url);
+        if (data.path) {
+          router.push(`/${data.path}` as any);
+        }
+      }
+    });
+
+    return () => {
+      subscription.remove();
+    };
+  }, [router]);
 
   useEffect(() => {
     if (Airbridge && (Airbridge as any).init) {

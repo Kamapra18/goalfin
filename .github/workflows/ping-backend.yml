@@ -1,0 +1,40 @@
+name: Weekly Backend Ping
+
+on:
+  schedule:
+    # Berjalan setiap hari Minggu jam 00:00 UTC (07:00 WIB)
+    # Tips: Untuk Supabase yang auto-pause tiap 7 hari, disarankan 2x seminggu misal '0 0 * * 0,4'
+    - cron: '0 0 * * 0'
+  # Memungkinkan trigger manual lewat tombol "Run workflow" di GitHub Actions
+  workflow_dispatch:
+
+jobs:
+  ping:
+    name: Ping URL / Supabase
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send HTTP Request
+        run: |
+          echo "Mengirim ping ke target backend..."
+          TARGET_URL="${{ secrets.PING_URL }}"
+          ANON_KEY="${{ secrets.SUPABASE_ANON_KEY }}"
+
+          if [ -z "$TARGET_URL" ]; then
+            echo "ERROR: Secret PING_URL belum diatur di GitHub Repository Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+
+          if [ -n "$ANON_KEY" ]; then
+            HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" -X GET "$TARGET_URL" \
+              -H "apikey: $ANON_KEY" \
+              -H "Authorization: Bearer $ANON_KEY")
+          else
+            HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" -X GET "$TARGET_URL")
+          fi
+
+          echo "Response HTTP Status Code: $HTTP_STATUS"
+          if [ "$HTTP_STATUS" -ge 200 ] && [ "$HTTP_STATUS" -lt 400 ]; then
+            echo "Ping berhasil!"
+          else
+            echo "Warning: Response status code $HTTP_STATUS"
+          fi

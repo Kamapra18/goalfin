@@ -70,15 +70,16 @@ goalfin/
 │   │   ├── index.tsx        # Home/Dashboard
 │   │   ├── goals.tsx
 │   │   └── profile.tsx
+|   |   └── about.tsx
 │   ├── goal/
 │   │   └── [id].tsx         # Goal detail dynamic route
 │   ├── _layout.tsx          # Root layout
-│   └── index.tsx            # Entry point
+│
 │
 ├── components/
 │   ├── home/                # Home screen components
 │   ├── FAB.tsx              # Floating Action Button
-│   └── ModalFormTransaction.tsx
+│   └── Modallainnya.tsx
 │
 ├── hooks/
 │   ├── useAuth.tsx
@@ -93,6 +94,7 @@ goalfin/
 │   └── constants.ts
 │
 ├── theme/
+│   └── theme.ts             # Template Color
 │   └── themeContext.tsx     # Dark/Light theme
 │
 └── types/
